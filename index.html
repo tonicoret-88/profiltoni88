@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zona Digital Jambi - Digitalisasi Sekolah Masa Kini</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-gradient: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+        }
+        
+        body {
+            background: var(--dark-gradient);
+            overflow-x: hidden;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-text {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease-in-out infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-animation:nth-child(2) {
+            animation-delay: -2s;
+        }
+        
+        .floating-animation:nth-child(3) {
+            animation-delay: -4s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(5deg); }
+            66% { transform: translateY(-10px) rotate(-5deg); }
+        }
+        
+        .morphing-blob {
+            animation: morph 8s ease-in-out infinite;
+            background: var(--accent-gradient);
+        }
+        
+        @keyframes morph {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            50% { border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%; }
+            75% { border-radius: 60% 40% 60% 30% / 70% 30% 60% 40%; }
+        }
+        
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+        
+        .card-3d:hover {
+            transform: translateY(-20px) rotateX(10deg) rotateY(5deg);
+            box-shadow: 0 40px 80px rgba(79, 172, 254, 0.3);
+        }
+        
+        .stagger-animation {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: staggerIn 0.8s ease-out forwards;
+        }
+        
+        .stagger-animation:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-animation:nth-child(2) { animation-delay: 0.2s; }
+        .stagger-animation:nth-child(3) { animation-delay: 0.3s; }
+        .stagger-animation:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes staggerIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .glow-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .glow-button:hover {
+            box-shadow: 0 0 30px rgba(79, 172, 254, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        .glow-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .glow-button:hover::before {
+            left: 100%;
+        }
+        
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .reveal-animation {
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 1s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+        
+        .reveal-animation.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(79, 172, 254, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particle-float 20s linear infinite;
+        }
+        
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .counter-animation {
+            font-weight: 900;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(20px);
+            background: rgba(12, 12, 12, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+            position: relative;
+        }
+        
+        .hero-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="grad1"><stop offset="0%" style="stop-color:%234facfe;stop-opacity:0.1"/><stop offset="100%" style="stop-color:%2300f2fe;stop-opacity:0"/></radialGradient></defs><circle cx="200" cy="200" r="300" fill="url(%23grad1)"/><circle cx="800" cy="800" r="400" fill="url(%23grad1)"/></svg>');
+            animation: bg-shift 10s ease-in-out infinite;
+        }
+        
+        @keyframes bg-shift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-50px, -30px) scale(1.1); }
+        }
+        
+        .text-shadow-glow {
+            text-shadow: 0 0 20px rgba(79, 172, 254, 0.5);
+        }
+        
+        .service-icon {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.2) rotate(10deg);
+            filter: drop-shadow(0 10px 20px rgba(79, 172, 254, 0.4));
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+        }
+        
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Particles Background -->
+    <div id="particles-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-500" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <img src="https://data.zonasch.id/logozn.png" alt="Zona Digital Jambi" class="w-10 h-10 rounded-xl object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 items-center justify-center hidden">
+                        <i class="fas fa-digital-tachograph text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">Zona Digital Jambi</span>
+                </div>
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-300 hover:text-cyan-400 transition-all duration-300 font-medium">Beranda</a>
+                    <a href="#services" class="text-gray-300 hover:text-cyan-400 transition-all duration-300 font-medium">Layanan</a>
+                    <a href="#products" class="text-gray-300 hover:text-cyan-400 transition-all duration-300 font-medium">Produk</a>
+                    <a href="#about" class="text-gray-300 hover:text-cyan-400 transition-all duration-300 font-medium">Tentang</a>
+                    <button class="glow-button bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3 rounded-xl font-semibold">
+                        Kontak Kami
+                    </button>
+                </div>
+                <button class="lg:hidden text-white" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="lg:hidden hidden glass-effect" id="mobile-menu">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#home" class="block text-gray-300 hover:text-cyan-400 transition-all duration-300 font-medium py-2">Beranda</a>
+                <a href="#services" class="block text-gray-300 hover:text-cyan-400 transition-all duration-300 font-medium py-2">Layanan</a>
+                <a href="#products" class="block text-gray-300 hover:text-cyan-400 transition-all duration-300 font-medium py-2">Produk</a>
+                <a href="#about" class="block text-gray-300 hover:text-cyan-400 transition-all duration-300 font-medium py-2">Tentang</a>
+                <button class="w-full glow-button bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3 rounded-xl font-semibold mt-4">
+                    Kontak Kami
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center relative overflow-hidden">
+        <!-- Floating Elements -->
+        <div class="absolute inset-0">
+            <div class="floating-animation absolute top-20 left-10 w-20 h-20 morphing-blob opacity-30"></div>
+            <div class="floating-animation absolute top-40 right-20 w-32 h-32 morphing-blob opacity-20"></div>
+            <div class="floating-animation absolute bottom-20 left-1/4 w-16 h-16 morphing-blob opacity-25"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-screen pt-20">
+                <div class="text-center lg:text-left reveal-animation">
+                    <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                        <span class="gradient-text text-shadow-glow">Digitalisasi</span><br>
+                        <span class="text-white">Sekolah</span><br>
+                        <span class="gradient-text text-shadow-glow">Masa Depan</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-8 text-gray-300 font-light">
+                        Revolusi pendidikan dengan teknologi AI dan solusi digital terdepan
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
+                        <button class="glow-button bg-gradient-to-r from-cyan-500 to-blue-600 px-8 py-4 rounded-2xl font-bold text-lg transform hover:scale-105 transition-all duration-300">
+                            <i class="fas fa-rocket mr-2"></i>
+                            Mulai Sekarang
+                        </button>
+                        <button class="glass-effect px-8 py-4 rounded-2xl font-bold text-lg hover:bg-white/20 transition-all duration-300">
+                            <i class="fas fa-play mr-2"></i>
+                            Lihat Demo
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="relative reveal-animation">
+                    <div class="relative z-10">
+                        <svg viewBox="0 0 500 400" class="w-full h-auto">
+                            <defs>
+                                <linearGradient id="screenGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1" />
+                                </linearGradient>
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                                    <feMerge> 
+                                        <feMergeNode in="coloredBlur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            
+                            <!-- Futuristic Laptop -->
+                            <rect x="100" y="150" width="300" height="180" rx="20" fill="url(#screenGlow)" opacity="0.1" filter="url(#glow)"/>
+                            <rect x="110" y="160" width="280" height="160" rx="15" fill="#1a1a2e" stroke="url(#screenGlow)" stroke-width="2"/>
+                            <rect x="120" y="170" width="260" height="140" rx="10" fill="url(#screenGlow)" opacity="0.8"/>
+                            
+                            <!-- Holographic Elements -->
+                            <circle cx="200" cy="240" r="30" fill="none" stroke="#4facfe" stroke-width="2" opacity="0.6">
+                                <animate attributeName="r" values="30;35;30" dur="2s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="300" cy="240" r="25" fill="none" stroke="#00f2fe" stroke-width="2" opacity="0.6">
+                                <animate attributeName="r" values="25;30;25" dur="2.5s" repeatCount="indefinite"/>
+                            </circle>
+                            
+                            <!-- Data Streams -->
+                            <line x1="150" y1="100" x2="150" y2="150" stroke="#4facfe" stroke-width="3" opacity="0.7">
+                                <animate attributeName="y1" values="100;80;100" dur="1.5s" repeatCount="indefinite"/>
+                            </line>
+                            <line x1="250" y1="90" x2="250" y2="150" stroke="#00f2fe" stroke-width="3" opacity="0.7">
+                                <animate attributeName="y1" values="90;70;90" dur="2s" repeatCount="indefinite"/>
+                            </line>
+                            <line x1="350" y1="110" x2="350" y2="150" stroke="#f093fb" stroke-width="3" opacity="0.7">
+                                <animate attributeName="y1" values="110;90;110" dur="1.8s" repeatCount="indefinite"/>
+                            </line>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-animation">
+                <h2 class="text-5xl font-black mb-6">
+                    <span class="gradient-text">Layanan</span> Unggulan
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Solusi teknologi terdepan untuk transformasi digital sekolah Anda
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="service-card card-3d glass-effect p-8 rounded-3xl stagger-animation group">
+                    <div class="service-icon w-16 h-16 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-globe text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center gradient-text">Website Sekolah</h3>
+                    <p class="text-gray-400 text-center leading-relaxed">Platform digital modern dengan AI chatbot dan sistem manajemen terintegrasi</p>
+                </div>
+                
+                <div class="service-card card-3d glass-effect p-8 rounded-3xl stagger-animation group">
+                    <div class="service-icon w-16 h-16 bg-gradient-to-r from-purple-400 to-pink-500 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-mobile-alt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center gradient-text">Aplikasi Mobile</h3>
+                    <p class="text-gray-400 text-center leading-relaxed">Aplikasi iOS & Android dengan notifikasi real-time dan offline capability</p>
+                </div>
+                
+                <div class="service-card card-3d glass-effect p-8 rounded-3xl stagger-animation group">
+                    <div class="service-icon w-16 h-16 bg-gradient-to-r from-green-400 to-cyan-500 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-brain text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center gradient-text">AI Learning</h3>
+                    <p class="text-gray-400 text-center leading-relaxed">Sistem pembelajaran adaptif dengan AI untuk personalisasi pengalaman belajar</p>
+                </div>
+                
+                <div class="service-card card-3d glass-effect p-8 rounded-3xl stagger-animation group">
+                    <div class="service-icon w-16 h-16 bg-gradient-to-r from-orange-400 to-red-500 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-cloud text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-center gradient-text">Cloud Infrastructure</h3>
+                    <p class="text-gray-400 text-center leading-relaxed">Infrastruktur cloud scalable dengan keamanan enterprise dan backup otomatis</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-animation">
+                <h2 class="text-5xl font-black mb-6">
+                    <span class="gradient-text">Produk</span> Unggulan
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Solusi digital terlengkap untuk transformasi sekolah modern
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- Website Sekolah -->
+                <div class="product-card glass-effect p-8 rounded-3xl card-3d group cursor-pointer" onclick="showProductDetail('website')">
+                    <div class="flex items-start space-x-6">
+                        <div class="w-20 h-20 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-globe text-3xl text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold mb-3 gradient-text">Website Sekolah</h3>
+                            <p class="text-gray-400 mb-4 leading-relaxed">Platform digital modern dengan CMS terintegrasi, portal informasi, dan sistem manajemen konten yang user-friendly.</p>
+                            <div class="flex items-center text-cyan-400 font-semibold">
+                                <span>Lihat Detail</span>
+                                <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform duration-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aplikasi Sekolah -->
+                <div class="product-card glass-effect p-8 rounded-3xl card-3d group cursor-pointer" onclick="showProductDetail('aplikasi')">
+                    <div class="flex items-start space-x-6">
+                        <div class="w-20 h-20 bg-gradient-to-r from-purple-400 to-pink-500 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-mobile-alt text-3xl text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold mb-3 gradient-text">Aplikasi Sekolah</h3>
+                            <p class="text-gray-400 mb-4 leading-relaxed">Aplikasi mobile dan web untuk manajemen siswa, nilai, jadwal, komunikasi orang tua, dan administrasi sekolah.</p>
+                            <div class="flex items-center text-cyan-400 font-semibold">
+                                <span>Lihat Detail</span>
+                                <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform duration-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aplikasi Absensi QR -->
+                <div class="product-card glass-effect p-8 rounded-3xl card-3d group cursor-pointer" onclick="showProductDetail('absensi')">
+                    <div class="flex items-start space-x-6">
+                        <div class="w-20 h-20 bg-gradient-to-r from-green-400 to-cyan-500 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-qrcode text-3xl text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold mb-3 gradient-text">Absensi QR Code</h3>
+                            <p class="text-gray-400 mb-4 leading-relaxed">Sistem absensi digital dengan teknologi QR Code, real-time monitoring, dan laporan kehadiran otomatis.</p>
+                            <div class="flex items-center text-cyan-400 font-semibold">
+                                <span>Lihat Detail</span>
+                                <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform duration-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pengadaan Alat Digital -->
+                <div class="product-card glass-effect p-8 rounded-3xl card-3d group cursor-pointer" onclick="showProductDetail('pengadaan')">
+                    <div class="flex items-start space-x-6">
+                        <div class="w-20 h-20 bg-gradient-to-r from-orange-400 to-red-500 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-laptop text-3xl text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold mb-3 gradient-text">Pengadaan Alat Digital</h3>
+                            <p class="text-gray-400 mb-4 leading-relaxed">Penyediaan perangkat digital berkualitas: laptop, tablet, proyektor, smart board, dan infrastruktur IT.</p>
+                            <div class="flex items-center text-cyan-400 font-semibold">
+                                <span>Lihat Detail</span>
+                                <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform duration-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="glass-effect rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <h2 id="modalTitle" class="text-3xl font-black gradient-text"></h2>
+                    <button onclick="closeProductDetail()" class="w-10 h-10 bg-red-500/20 hover:bg-red-500/40 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fas fa-times text-red-400"></i>
+                    </button>
+                </div>
+                <div id="modalContent" class="text-gray-300"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal-animation">
+                    <h2 class="text-5xl font-black mb-8">
+                        <span class="gradient-text">Tentang</span> Kami
+                    </h2>
+                    <p class="text-xl text-gray-400 mb-8 leading-relaxed">
+                        Zona Digital Jambi adalah pioneer dalam transformasi digital pendidikan. Kami menggunakan teknologi AI, machine learning, dan cloud computing untuk menciptakan ekosistem pendidikan yang cerdas dan efisien.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center group">
+                            <div class="w-12 h-12 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                                <i class="fas fa-rocket text-white"></i>
+                            </div>
+                            <span class="text-lg font-semibold">Teknologi Terdepan</span>
+                        </div>
+                        <div class="flex items-center group">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-400 to-pink-500 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                                <i class="fas fa-users text-white"></i>
+                            </div>
+                            <span class="text-lg font-semibold">Tim Expert Bersertifikat</span>
+                        </div>
+                        <div class="flex items-center group">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-400 to-cyan-500 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                                <i class="fas fa-shield-alt text-white"></i>
+                            </div>
+                            <span class="text-lg font-semibold">Keamanan Enterprise</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative reveal-animation">
+                    <div class="glass-effect p-8 rounded-3xl">
+                        <svg viewBox="0 0 400 300" class="w-full h-auto">
+                            <!-- Network Nodes -->
+                            <circle cx="100" cy="100" r="20" fill="url(#screenGlow)" opacity="0.8">
+                                <animate attributeName="r" values="20;25;20" dur="2s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="300" cy="100" r="15" fill="#f093fb" opacity="0.8">
+                                <animate attributeName="r" values="15;20;15" dur="2.5s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="200" cy="200" r="25" fill="#00f2fe" opacity="0.8">
+                                <animate attributeName="r" values="25;30;25" dur="1.8s" repeatCount="indefinite"/>
+                            </circle>
+                            
+                            <!-- Connecting Lines -->
+                            <line x1="100" y1="100" x2="300" y2="100" stroke="url(#screenGlow)" stroke-width="2" opacity="0.6">
+                                <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+                            </line>
+                            <line x1="100" y1="100" x2="200" y2="200" stroke="#f093fb" stroke-width="2" opacity="0.6">
+                                <animate attributeName="opacity" values="0.6;1;0.6" dur="2.5s" repeatCount="indefinite"/>
+                            </line>
+                            <line x1="300" y1="100" x2="200" y2="200" stroke="#00f2fe" stroke-width="2" opacity="0.6">
+                                <animate attributeName="opacity" values="0.6;1;0.6" dur="1.8s" repeatCount="indefinite"/>
+                            </line>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-20 relative">
+        <div class="absolute inset-0 bg-gradient-to-r from-cyan-900/20 to-blue-900/20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div class="reveal-animation">
+                    <div class="counter-animation text-6xl font-black mb-4" id="clients">0</div>
+                    <p class="text-xl text-gray-400 font-semibold">Klien Enterprise</p>
+                </div>
+                <div class="reveal-animation">
+                    <div class="counter-animation text-6xl font-black mb-4" id="projects">0</div>
+                    <p class="text-xl text-gray-400 font-semibold">Proyek Sukses</p>
+                </div>
+                <div class="reveal-animation">
+                    <div class="counter-animation text-6xl font-black mb-4" id="schools">0</div>
+                    <p class="text-xl text-gray-400 font-semibold">Sekolah Digital</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-animation">
+                <h2 class="text-5xl font-black mb-6">
+                    <span class="gradient-text">Testimoni</span> Klien
+                </h2>
+                <p class="text-xl text-gray-400">Kepercayaan mereka adalah motivasi kami</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="testimonial-card p-8 rounded-3xl reveal-animation">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-2xl flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg">Dr. Ahmad Suryadi</h4>
+                            <p class="text-gray-400">Kepala Sekolah SMAN 1</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">"Transformasi digital yang luar biasa! Sistem AI mereka meningkatkan efisiensi administrasi hingga 300%."</p>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-3xl reveal-animation">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-400 to-pink-500 rounded-2xl flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg">Siti Nurhaliza, M.Pd</h4>
+                            <p class="text-gray-400">Guru SMP Negeri 5</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">"Platform pembelajaran adaptif membantu siswa belajar sesuai kemampuan masing-masing. Hasil belajar meningkat drastis!"</p>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-3xl reveal-animation">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-green-400 to-cyan-500 rounded-2xl flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg">Budi Santoso</h4>
+                            <p class="text-gray-400">Ketua Yayasan</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">"ROI yang fantastis! Investasi teknologi ini terbayar dalam 6 bulan dengan peningkatan kualitas pendidikan yang signifikan."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 glass-effect mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <img src="https://data.zonasch.id/logozn.png" alt="Zona Digital Jambi" class="w-12 h-12 rounded-xl object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 items-center justify-center hidden">
+                            <i class="fas fa-digital-tachograph text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold gradient-text">Zona Digital Jambi</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 leading-relaxed max-w-md">
+                        Memimpin revolusi digital pendidikan dengan teknologi AI dan solusi cloud terdepan untuk masa depan yang lebih cerdas.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-12 h-12 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center hover:scale-110 transition-transform duration-300">
+                            <i class="fab fa-facebook-f text-white"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-600 rounded-xl flex items-center justify-center hover:scale-110 transition-transform duration-300">
+                            <i class="fab fa-instagram text-white"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gradient-to-r from-green-500 to-cyan-600 rounded-xl flex items-center justify-center hover:scale-110 transition-transform duration-300">
+                            <i class="fab fa-whatsapp text-white"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6 gradient-text">Layanan</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors duration-300">Website Sekolah</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors duration-300">Aplikasi Mobile</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors duration-300">AI Learning</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors duration-300">Cloud Infrastructure</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6 gradient-text">Kontak</h3>
+                    <div class="space-y-3 text-gray-400">
+                        <p class="flex items-center"><i class="fas fa-map-marker-alt mr-3 text-cyan-400"></i>Jambi, Indonesia</p>
+                        <p class="flex items-center"><i class="fas fa-phone mr-3 text-cyan-400"></i>+62 812-3456-7890</p>
+                        <p class="flex items-center"><i class="fas fa-envelope mr-3 text-cyan-400"></i>hello@zonadigital.id</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Zona Digital Jambi. Powered by AI & Innovation.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Particles System
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 4 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Counter Animation
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            function updateCounter() {
+                start += increment;
+                if (start < target) {
+                    element.textContent = Math.floor(start) + '+';
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target + '+';
+                }
+            }
+            updateCounter();
+        }
+
+        // Reveal Animation on Scroll
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal-animation');
+            
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('revealed');
+                }
+            });
+        }
+
+        // Navbar Scroll Effect
+        function handleNavbarScroll() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-blur');
+            } else {
+                navbar.classList.remove('nav-blur');
+            }
+        }
+
+        // Mobile Menu Toggle
+        function setupMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.className = 'fas fa-bars text-xl';
+                } else {
+                    icon.className = 'fas fa-times text-xl';
+                }
+            });
+        }
+
+        // Smooth Scrolling
+        function setupSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Counter Observer
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const clientsEl = document.getElementById('clients');
+                    const projectsEl = document.getElementById('projects');
+                    const schoolsEl = document.getElementById('schools');
+                    
+                    animateCounter(clientsEl, 150);
+                    animateCounter(projectsEl, 200);
+                    animateCounter(schoolsEl, 75);
+                    
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        // Product Detail Functions
+        const productDetails = {
+            website: {
+                title: "Website Sekolah Modern",
+                content: `
+                    <div class="space-y-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-2xl font-bold mb-4 gradient-text">Fitur Utama</h3>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-cyan-400 mr-3 mt-1"></i>
+                                        <span>CMS (Content Management System) yang mudah digunakan</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-cyan-400 mr-3 mt-1"></i>
+                                        <span>Portal berita dan pengumuman sekolah</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-cyan-400 mr-3 mt-1"></i>
+                                        <span>Galeri foto dan video kegiatan</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-cyan-400 mr-3 mt-1"></i>
+                                        <span>Profil sekolah dan informasi akademik</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-cyan-400 mr-3 mt-1"></i>
+                                        <span>Sistem pendaftaran online</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-cyan-400 mr-3 mt-1"></i>
+                                        <span>Responsive design untuk semua perangkat</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-4 gradient-text">Teknologi</h3>
+                                <div class="space-y-4">
+                                    <div class="glass-effect p-4 rounded-xl">
+                                        <h4 class="font-semibold text-cyan-400 mb-2">Frontend</h4>
+                                        <p class="text-sm">HTML5, CSS3, JavaScript, React/Vue.js</p>
+                                    </div>
+                                    <div class="glass-effect p-4 rounded-xl">
+                                        <h4 class="font-semibold text-cyan-400 mb-2">Backend</h4>
+                                        <p class="text-sm">PHP Laravel / Node.js, MySQL/PostgreSQL</p>
+                                    </div>
+                                    <div class="glass-effect p-4 rounded-xl">
+                                        <h4 class="font-semibold text-cyan-400 mb-2">Hosting</h4>
+                                        <p class="text-sm">Cloud hosting dengan SSL certificate</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button class="glow-button bg-gradient-to-r from-cyan-500 to-blue-600 px-8 py-4 rounded-2xl font-bold text-lg">
+                                <i class="fas fa-phone mr-2"></i>Konsultasi Gratis
+                            </button>
+                        </div>
+                    </div>
+                `
+            },
+            aplikasi: {
+                title: "Aplikasi Sekolah Terintegrasi",
+                content: `
+                    <div class="space-y-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-2xl font-bold mb-4 gradient-text">Modul Aplikasi</h3>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-users text-purple-400 mr-3 mt-1"></i>
+                                        <span>Manajemen Data Siswa & Guru</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-calendar text-purple-400 mr-3 mt-1"></i>
+                                        <span>Jadwal Pelajaran & Kalender Akademik</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-chart-line text-purple-400 mr-3 mt-1"></i>
+                                        <span>Sistem Penilaian & Rapor Digital</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-comments text-purple-400 mr-3 mt-1"></i>
+                                        <span>Komunikasi Orang Tua - Sekolah</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-money-bill text-purple-400 mr-3 mt-1"></i>
+                                        <span>Sistem Pembayaran SPP Online</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-book text-purple-400 mr-3 mt-1"></i>
+                                        <span>E-Learning & Tugas Online</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-4 gradient-text">Platform</h3>
+                                <div class="space-y-4">
+                                    <div class="glass-effect p-4 rounded-xl">
+                                        <h4 class="font-semibold text-purple-400 mb-2">Mobile App</h4>
+                                        <p class="text-sm">iOS & Android native app dengan push notification</p>
+                                    </div>
+                                    <div class="glass-effect p-4 rounded-xl">
+                                        <h4 class="font-semibold text-purple-400 mb-2">Web App</h4>
+                                        <p class="text-sm">Progressive Web App (PWA) responsive</p>
+                                    </div>
+                                    <div class="glass-effect p-4 rounded-xl">
+                                        <h4 class="font-semibold text-purple-400 mb-2">Admin Panel</h4>
+                                        <p class="text-sm">Dashboard admin dengan analytics lengkap</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button class="glow-button bg-gradient-to-r from-purple-500 to-pink-600 px-8 py-4 rounded-2xl font-bold text-lg">
+                                <i class="fas fa-download mr-2"></i>Demo Aplikasi
+                            </button>
+                        </div>
+                    </div>
+                `
+            },
+            absensi: {
+                title: "Sistem Absensi QR Code",
+                content: `
+                    <div class="space-y-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-2xl font-bold mb-4 gradient-text">Fitur Absensi</h3>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-qrcode text-green-400 mr-3 mt-1"></i>
+                                        <span>Scan QR Code untuk absen masuk/keluar</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-map-marker-alt text-green-400 mr-3 mt-1"></i>
+                                        <span>Geolocation untuk validasi lokasi</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-clock text-green-400 mr-3 mt-1"></i>
+                                        <span>Real-time monitoring kehadiran</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-chart-pie text-green-400 mr-3 mt-1"></i>
+                                        <span>Laporan kehadiran otomatis</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-bell text-green-400 mr-3 mt-1"></i>
+                                        <span>Notifikasi ke orang tua</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-camera text-green-400 mr-3 mt-1"></i>
+                                        <span>Foto selfie untuk verifikasi</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-4 gradient-text">Keunggulan</h3>
+                                <div class="space-y-4">
+                                    <div class="glass-effect p-4 rounded-xl">
+                                        <h4 class="font-semibold text-green-400 mb-2">Akurasi Tinggi</h4>
+                                        <p class="text-sm">Sistem QR Code dengan enkripsi untuk mencegah manipulasi</p>
+                                    </div>
+                                    <div class="glass-effect p-4 rounded-xl">
+                                        <h4 class="font-semibold text-green-400 mb-2">Mudah Digunakan</h4>
+                                        <p class="text-sm">Interface sederhana, cukup scan QR code</p>
+                                    </div>
+                                    <div class="glass-effect p-4 rounded-xl">
+                                        <h4 class="font-semibold text-green-400 mb-2">Laporan Lengkap</h4>
+                                        <p class="text-sm">Dashboard analytics dengan export ke Excel/PDF</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button class="glow-button bg-gradient-to-r from-green-500 to-cyan-600 px-8 py-4 rounded-2xl font-bold text-lg">
+                                <i class="fas fa-eye mr-2"></i>Lihat Demo
+                            </button>
+                        </div>
+                    </div>
+                `
+            },
+            pengadaan: {
+                title: "Pengadaan Alat Digital Sekolah",
+                content: `
+                    <div class="space-y-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-2xl font-bold mb-4 gradient-text">Perangkat Tersedia</h3>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-laptop text-orange-400 mr-3 mt-1"></i>
+                                        <span>Laptop & Komputer untuk Lab</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-tablet text-orange-400 mr-3 mt-1"></i>
+                                        <span>Tablet untuk E-Learning</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-tv text-orange-400 mr-3 mt-1"></i>
+                                        <span>Smart Board & Proyektor</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-wifi text-orange-400 mr-3 mt-1"></i>
+                                        <span>Infrastruktur Jaringan & WiFi</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-server text-orange-400 mr-3 mt-1"></i>
+                                        <span>Server & Storage System</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-camera text-orange-400 mr-3 mt-1"></i>
+                                        <span>CCTV & Security System</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-4 gradient-text">Layanan</h3>
+                                <div class="space-y-4">
+                                    <div class="glass-effect p-4 rounded-xl">
+                                        <h4 class="font-semibold text-orange-400 mb-2">Konsultasi</h4>
+                                        <p class="text-sm">Analisis kebutuhan dan rekomendasi perangkat</p>
+                                    </div>
+                                    <div class="glass-effect p-4 rounded-xl">
+                                        <h4 class="font-semibold text-orange-400 mb-2">Instalasi</h4>
+                                        <p class="text-sm">Setup dan konfigurasi lengkap oleh teknisi ahli</p>
+                                    </div>
+                                    <div class="glass-effect p-4 rounded-xl">
+                                        <h4 class="font-semibold text-orange-400 mb-2">Maintenance</h4>
+                                        <p class="text-sm">Garansi dan layanan maintenance berkala</p>
+                                    </div>
+                                    <div class="glass-effect p-4 rounded-xl">
+                                        <h4 class="font-semibold text-orange-400 mb-2">Training</h4>
+                                        <p class="text-sm">Pelatihan penggunaan untuk guru dan staff</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button class="glow-button bg-gradient-to-r from-orange-500 to-red-600 px-8 py-4 rounded-2xl font-bold text-lg">
+                                <i class="fas fa-calculator mr-2"></i>Hitung Estimasi
+                            </button>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function showProductDetail(productType) {
+            const modal = document.getElementById('productModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+            
+            const product = productDetails[productType];
+            if (product) {
+                title.textContent = product.title;
+                content.innerHTML = product.content;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeProductDetail() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('productModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeProductDetail();
+            }
+        });
+
+        // Initialize Everything
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            setupMobileMenu();
+            setupSmoothScrolling();
+            
+            // Observe counter section
+            const statsSection = document.querySelector('#clients').closest('section');
+            if (statsSection) {
+                counterObserver.observe(statsSection);
+            }
+            
+            // Initial reveal check
+            revealOnScroll();
+        });
+
+        // Event Listeners
+        window.addEventListener('scroll', () => {
+            handleNavbarScroll();
+            revealOnScroll();
+        });
+
+        // Add stagger animation to service cards when they come into view
+        const serviceObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const cards = entry.target.querySelectorAll('.stagger-animation');
+                    cards.forEach((card, index) => {
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, index * 200);
+                    });
+                    serviceObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        const servicesSection = document.getElementById('services');
+        if (servicesSection) {
+            serviceObserver.observe(servicesSection);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'977da2624271cec2',t:'MTc1NjY1NDkxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
